@@ -1,22 +1,23 @@
-/*#-=CONSTRUCTORS=-##################################################################*/
-function Book(title, author, pages, read){
-    if(!new.target){
-        throw Error("You must use the 'new' operator to call the constructor");
+/*#-=CLASSES=-##################################################################*/
+class Book{
+
+    constructor(title, author, pages, read){
+        this.id = crypto.randomUUID();
+        this.read = read;
+        this.title = title;
+        this.pages = pages;
+        this.author = author;
     }
-    this.id = crypto.randomUUID();
-    this.read = read;
-    this.title = title;
-    this.pages = pages;
-    this.author = author;
     
     /*Best practice: a function should return values. These can be passed wherever, 
       no ties had to what the function ('info()', in this case) does.*/
-    this.info = function(){
+    get info(){
         return `"${this.title}" by author: "${this.author}" 
                 pages: ${this.pages}
                 status: ${this.read}
                 id: ${this.id}`;
     }
+
 }
 /*###################################################################################*/
 
@@ -106,7 +107,7 @@ function updateDisplay(){
     for(const book of myLibrary){
         let div = document.createElement("div");
         div.classList.add("bookCard");
-        div.innerText = book.info() + "\n";
+        div.innerText = book.info + "\n";
         div.dataset.id = book["id"]; //Applies "data-attribute"(data-id) to the div
         div.appendChild(makeRemoveButton());
         div.appendChild(makeStatusToggleButton());
